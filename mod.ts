@@ -185,6 +185,7 @@ interface Site {
     ext: string[],
     fn: (
       pages: {
+        sourcePath: string;
         outputPath: string;
         document: {
           querySelector(
@@ -217,12 +218,13 @@ export default function plandalf(options: Options = {}) {
     }
     site.process([".html"], (pages) => {
       for (const page of pages) {
-        const { src, everyPage } = settings(options, page.outputPath);
+        const file = page.sourcePath + " (" + page.outputPath + ")";
+        const { src, everyPage } = settings(options, file);
         const doc = page.document;
         const bad = doc.querySelector("[data-plandalf-error]");
         if (bad) {
           throw Error(
-            page.outputPath + " " + bad.getAttribute("data-plandalf-error"),
+            file + " " + bad.getAttribute("data-plandalf-error"),
           );
         }
         if (

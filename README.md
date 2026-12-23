@@ -8,27 +8,45 @@ Setup guide with screenshots: https://plandalf.com/docs/frameworks/lume
 
 ## Install
 
-Tested with Lume 4.0.3 and Deno 2.9.10. Use Deno for URL imports. In
-`_config.ts` register the plugin once from the v1.0.0 release.
+In a Lume 4 project, choose one setup for `_config.ts`.
+
+### Node 24 or newer
+
+Install the package from its release.
+
+```sh
+npm install https://github.com/plandalf/lume-plugin-plandalf/releases/download/v1.1.0/plandalf-lume-1.1.0.tgz
+```
 
 ```ts
 import lume from "@lumeland/lume";
-import plandalf from "https://raw.githubusercontent.com/plandalf/lume-plugin-plandalf/v1.0.0/mod.ts";
+import plandalf from "@plandalf/lume";
 
 const site = lume();
-site.use(plandalf({
-  host: "your-shop.plandalf.dev",
-  mode: "live",
-  everyPage: false,
-}));
+site.use(plandalf({ host: "your-shop.plandalf.dev" }));
 export default site;
 ```
 
-Run `deno eval 'import site from "./_config.ts"; await site.build()'` from your
-site directory. This propagates build errors to CI. The Lume 4.0.3 CLI can print
-an error and exit successfully. Remove any separate SDK tag. Use a plandalf.dev
-subdomain without a scheme, port or path. The default is admin.plandalf.dev.
-**Deadline timers need your shop's own host.**
+### Deno 2
+
+With Lume 4 installed from npm in your project, import the tagged module.
+
+```ts
+import lume from "@lumeland/lume";
+import plandalf from "https://raw.githubusercontent.com/plandalf/lume-plugin-plandalf/v1.1.0/mod.ts";
+
+const site = lume();
+site.use(plandalf({ host: "your-shop.plandalf.dev" }));
+export default site;
+```
+
+Existing v1.0.0 URL imports can stay pinned. Remove any separate SDK tag. Use a
+plandalf.dev subdomain without a scheme, port or path. The default is
+admin.plandalf.dev. **Deadline timers need your shop's own host.**
+
+For CI, call `await site.build()` from a build script that imports your
+configured site. This lets invalid links fail the job even when the Lume CLI
+prints an error and exits successfully.
 
 ## Place an element
 
@@ -43,9 +61,13 @@ front matter and leave a blank line around each component.
 {{ comp.plandalf.DeadlineTimer({slug:"spring", frame:"inline"}) }}
 ```
 
-With [Lume JSX](https://lume.land/plugins/jsx/) enabled, use a .page.jsx file.
+For JSX, install `@lumeland/plugin-jsx` and `@lumeland/ssx`, import `jsx` from
+`@lumeland/plugin-jsx` and add `site.use(jsx())`. In a `.page.jsx` file, keep
+both directives at the top.
 
 ```jsx
+/** @jsxRuntime automatic */
+/** @jsxImportSource @lumeland/ssx */
 export default ({ comp }) => (
   <main>
     <comp.plandalf.BuyButton link="course" label="Join the course" />
@@ -85,6 +107,14 @@ Checkout or timer resources from Plandalf. No API key or build-time Plandalf
 request is needed. See the
 [content security policy list](https://plandalf.com/docs/help/troubleshooting#csp).
 
-Remove component calls, registration and import together, then rebuild. Run
-`deno test`, `deno fmt --check`, `deno lint` and `deno check` in the plugin
-repository. [MIT licence](LICENSE).
+Remove component calls, registration and import together, then rebuild.
+Uninstall the npm package if you installed it.
+
+## Development
+
+Run `npm ci`, then `npm test` and `deno test`. With both runtimes on PATH,
+`npm run test:site` packs the release and compares real Lume builds in
+`.sandbox/packed`. Run `./sandbox.sh start` to serve the result at
+http://127.0.0.1:18986/shop-vto/ and `./sandbox.sh stop` to stop it.
+
+[MIT licence](LICENSE).

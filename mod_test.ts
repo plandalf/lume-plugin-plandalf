@@ -1,3 +1,4 @@
+import { test } from "node:test";
 import { render, settings } from "./mod.ts";
 function assert(ok: unknown) {
   if (!ok) throw Error("Unexpected output");
@@ -11,7 +12,7 @@ function rejects(fn: () => unknown) {
   }
   throw Error("Accepted invalid value");
 }
-Deno.test("settings, defaults and host boundary", () => {
+test("settings, defaults and host boundary", () => {
   assert(
     settings().src === "https://admin.plandalf.dev/js/plandalf-sdk.js" &&
       !settings().everyPage,
@@ -28,7 +29,7 @@ Deno.test("settings, defaults and host boundary", () => {
   ) rejects(() => settings({ host }));
   rejects(() => settings({ mode: "demo" as "test" }));
 });
-Deno.test("Checkout link, overrides, escaped button content", () => {
+test("Checkout link, overrides, escaped button content", () => {
   const button = render("BuyButton", {
     link: "https://example.com/o/A_b-1/?p=x#y",
     timer: "sale",
@@ -63,7 +64,7 @@ Deno.test("Checkout link, overrides, escaped button content", () => {
     ),
   );
 });
-Deno.test("reject unsafe slugs, options and URLs", () => {
+test("reject unsafe slugs, options and URLs", () => {
   for (
     const link of [
       "",

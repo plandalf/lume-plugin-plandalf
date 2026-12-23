@@ -1,0 +1,27 @@
+{
+  "name": "@plandalf/lume",
+  "version": "1.1.0",
+  "description": "Buy buttons, Checkouts and Deadline timers for Lume 4",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "types": "./dist/build/mod.d.ts",
+    "import": "./dist/build/mod.js"
+  },
+  "files": [
+    "dist/build/mod.js",
+    "dist/build/mod.d.ts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prepack": "tsc mod.ts --target es2022 --module nodenext --strict --declaration --outDir dist/build",
+    "test": "node --test mod_test.ts",
+    "test:site": "npm pack --pack-destination dist && node test-site.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "5.9.3"
+  }
+}

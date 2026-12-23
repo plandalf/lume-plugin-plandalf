@@ -1,3 +1,4 @@
 .sandbox/
 dist/
 deno.lock
+node_modules/
