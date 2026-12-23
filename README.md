@@ -114,7 +114,6 @@ Uninstall the npm package if you installed it.
 
 Run `npm ci`, then `npm test` and `deno test`. With both runtimes on PATH,
 `npm run test:site` packs the release and compares real Lume builds in
-`.sandbox/packed`. Run `./sandbox.sh start` to serve the result at
-http://127.0.0.1:18986/shop-vto/ and `./sandbox.sh stop` to stop it.
+`.sandbox/packed`.
 
 [MIT licence](LICENSE).
